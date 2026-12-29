@@ -21,7 +21,7 @@ TEXT_X, TEXT_Y, LINE_H, FONT_SIZE = 536, 50, 21, 15.5
 LINES = [
     "Name: RyanLin",
     "Work: PTC",
-    "OS: Windows",
+    "OS: Windows, Linux",
     "Editor: VS Code",
     "Focus: FOC, MCU, Linux",
     "Languages: C, Python,",
