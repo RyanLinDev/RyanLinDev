@@ -1,4 +1,4 @@
-"""Render the profile SVG cards (hero / skills / stats) in light and dark themes."""
+"""Render the profile hero card in light and dark themes."""
 from html import escape
 
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Helvetica, Arial, sans-serif"
@@ -13,18 +13,6 @@ THEMES = {
                   chip="#f1f5f9"),
 }
 
-LANG_COLORS = {"C": "#555555", "C++": "#f34b7d", "Python": "#3572a5", "JavaScript": "#f1e05a",
-               "TypeScript": "#3178c6", "Go": "#00add8", "Rust": "#dea584", "Java": "#b07219",
-               "MATLAB": "#e16737", "CMake": "#da3434", "Assembly": "#6e4c13", "HTML": "#e34c26",
-               "Shell": "#89e051", "Other": "#8b97a8"}
-REPO_COLORS = ["#3b82f6", "#f59e0b", "#10b981", "#8b5cf6", "#ef4444", "#06b6d4", "#ec4899"]
-
-DIRECTIONS = [
-    ("Motor Control", ["BLDC / PMSM", "FOC · SVPWM", "Hall · dual-shunt", "current / speed loops"]),
-    ("Embedded Systems", ["STM32", "ESP32-S3", "FreeRTOS · TinyRTOS", "CAN · IAP", "LVGL"]),
-    ("Linux & Networking", ["epoll reactor", "SocketCAN · Modbus", "MQTT · TCP", "RK3566 gateway"]),
-    ("Tooling & Hardware", ["C · Python · TS", "VS Code 插件", "嘉立创EDA", "MATLAB / Simulink"]),
-]
 CHIPS = ["C", "STM32", "ESP32", "FreeRTOS", "Python", "MATLAB"]
 
 
@@ -81,96 +69,3 @@ def hero(t):
 <text x="824" y="68" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t["faint"]}">~/ryanlin</text>
 {"".join(term)}'''
     return svg(w, h, body, "RyanLin, Embedded Engineer building motor control and firmware")
-
-
-def language_block(parts, t, label, note, items, x, y, width, clip_id):
-    parts.append(f'<text x="{x}" y="{y}" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{t["accent"]}">{escape(label)}</text>')
-    parts.append(f'<text x="{x + width}" y="{y}" text-anchor="end" font-family="{FONT}" font-size="11" fill="{t["faint"]}">{escape(note)}</text>')
-    bar_y = y + 14
-    parts.append(f'<clipPath id="{clip_id}"><rect x="{x}" y="{bar_y}" width="{width}" height="8" rx="4"/></clipPath><g clip-path="url(#{clip_id})">')
-    bx = x
-    for name, pct in items:
-        seg = width * pct / 100
-        parts.append(f'<rect x="{bx:.1f}" y="{bar_y}" width="{seg + 0.5:.1f}" height="8" fill="{LANG_COLORS.get(name, LANG_COLORS["Other"])}"/>')
-        bx += seg
-    parts.append("</g>")
-    lx = x
-    for name, pct in items:
-        color = LANG_COLORS.get(name, LANG_COLORS["Other"])
-        text = f"{name} {pct:g}%"
-        parts.append(f'<circle cx="{lx + 4}" cy="{bar_y + 31}" r="4" fill="{color}"/>'
-                     f'<text x="{lx + 13}" y="{bar_y + 35}" font-family="{FONT}" font-size="12" fill="{t["muted"]}">{escape(text)}</text>')
-        lx += len(text) * 6.6 + 30
-
-
-def skills(t, data):
-    w, h = 880, 280
-    parts = [f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>',
-             f'<text x="32" y="44" font-family="{MONO}" font-size="11" letter-spacing="1" fill="{t["accent"]}">WHAT I WORK ON</text>']
-    for i, (title, items) in enumerate(DIRECTIONS):
-        x, y = 32 + (i % 2) * 420, 78 + (i // 2) * 62
-        parts.append(f'<text x="{x}" y="{y}" font-family="{FONT}" font-size="15" font-weight="700" fill="{t["text"]}">{escape(title)}</text>')
-        parts.append(f'<text x="{x}" y="{y + 22}" font-family="{FONT}" font-size="13" fill="{t["muted"]}">{escape(" · ".join(items))}</text>')
-
-    parts.append(f'<line x1="32" y1="180" x2="{w - 32}" y2="180" stroke="{t["border"]}"/>')
-    language_block(parts, t, "LANGUAGES", "by code size across my public repositories",
-                   data["languages"], 32, 208, w - 64, "bar1")
-    label = "Motor Control, Embedded Systems, Linux & Networking, Tooling & Hardware. Languages: " + ", ".join(f"{n} {p}%" for n, p in data["languages"])
-    return svg(w, h, "\n".join(parts), label)
-
-
-def stats(t, data, avatar=None):
-    """Merged dashboard: narrow stat column + avatar (left), top-language ring
-    and top repositories by stars (right)."""
-    rows = [("🕘", "Total Contributions (last year)", data["contributions"]),
-            ("💻", "Total Commits (last year)", data["commits"]),
-            ("🔀", "Pull Requests (last year)", data["pull_requests"]),
-            ("📋", "Issues Opened", data.get("issues_total", 0)),
-            ("📦", "Public Repositories", data["repositories"]),
-            ("⭐", "Total Stars Earned", data["stars"]),
-            ("👥", "Followers", data["followers"]),
-            ("📚", "Contributed to", data.get("contributed_to", 0))]
-
-    w, h = 880, 400
-    parts = [f'<rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>',
-             f'<text x="202" y="44" text-anchor="middle" font-family="{MONO}" font-size="14" letter-spacing="1" fill="{t["accent"]}">GITHUB STATS</text>',
-             f'<text x="610" y="44" text-anchor="middle" font-family="{FONT}" font-size="13" fill="{t["faint"]}">{data["stars"]} stars · {data["repositories"]} public repos</text>']
-    for i, (icon, label, value) in enumerate(rows):
-        y = 82 + i * 26
-        parts.append(f'<text x="64" y="{y}" font-size="14">{icon}</text>'
-                     f'<text x="92" y="{y}" font-family="{FONT}" font-size="12.5" fill="{t["muted"]}">{escape(label)}</text>'
-                     f'<text x="344" y="{y}" text-anchor="end" font-family="{FONT}" font-size="14" font-weight="700" fill="{t["text"]}">{value}</text>')
-    if avatar:
-        parts.append(f'<clipPath id="av"><circle cx="202" cy="330" r="50"/></clipPath>')
-        parts.append(f'<image x="152" y="280" width="100" height="100" preserveAspectRatio="xMidYMid slice" clip-path="url(#av)" href="data:image/jpeg;base64,{avatar}"/>')
-        parts.append(f'<circle cx="202" cy="330" r="50" fill="none" stroke="{t["border"]}" stroke-width="2"/>')
-    parts.append(f'<line x1="372" y1="70" x2="372" y2="360" stroke="{t["border"]}"/>')
-
-    langs = data.get("languages") or [["Other", 100]]
-    top_name, top_pct = langs[0]
-    cx, cy, r, circ = 610, 118, 48, 2 * 3.14159 * 48
-    dash = min(top_pct, 100) / 100 * circ
-    name_fs = 40 if len(top_name) <= 2 else (26 if len(top_name) <= 6 else 18)
-    parts.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["border"]}" stroke-width="11"/>'
-                 f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{t["accent"]}" stroke-width="11" stroke-linecap="round"'
-                 f' stroke-dasharray="{dash:.1f} {circ:.1f}" transform="rotate(-90 {cx} {cy})"/>'
-                 f'<text x="{cx}" y="{cy + name_fs * 0.35:.0f}" text-anchor="middle" font-family="{FONT}" font-size="{name_fs}" font-weight="700" fill="{t["text"]}">{escape(top_name)}</text>'
-                 f'<text x="{cx}" y="190" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{top_pct:g}% top language · by code size</text>')
-
-    bars = data.get("top_repos") or []
-    peak = max([count for _, count in bars] or [1]) or 1
-    bar_x, bar_max, row_h = 520, 246, 19
-    for i, (name, count) in enumerate(bars):
-        y = 216 + i * row_h
-        color = REPO_COLORS[i % len(REPO_COLORS)]
-        seg_w = max(bar_max * count / peak, 4) if count else 0
-        parts.append(f'<text x="396" y="{y + 7}" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{t["text"]}">{escape(name)}</text>')
-        if seg_w:
-            parts.append(f'<rect x="{bar_x}" y="{y}" width="{seg_w:.1f}" height="8" rx="4" fill="{color}"/>')
-        parts.append(f'<text x="{bar_x + seg_w + 6:.1f}" y="{y + 7}" font-family="{MONO}" font-size="11" fill="{t["muted"]}">{count}</text>')
-    if bars:
-        parts.append(f'<text x="396" y="374" font-family="{FONT}" font-size="9.5" fill="{t["faint"]}">top repositories by stars · public repos only</text>')
-    label = ("GitHub stats: " + ", ".join(f"{l.lower()} {v}" for _, l, v in rows) + ". "
-             f"Top language {top_name} {top_pct}%. Top repositories by stars: "
-             + ", ".join(f"{n} {c}" for n, c in bars))
-    return svg(w, h, "\n".join(parts), label)
