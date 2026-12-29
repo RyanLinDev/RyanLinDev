@@ -1,0 +1,42 @@
+import unittest
+
+from crt_card import (FONT_SIZE, GRID_H, GRID_W, LINES, TEXT_X, W, codex_mask,
+                      crt_card)
+
+
+class CodexMaskTest(unittest.TestCase):
+    def test_mask_stays_inside_grid(self):
+        mask = codex_mask()
+        self.assertTrue(mask)
+        self.assertTrue(all(0 <= c < GRID_W and 0 <= r < GRID_H for c, r in mask))
+
+    def test_mask_has_chevron_and_underscore(self):
+        mask = codex_mask()
+        self.assertIn((23, 20), mask)
+        self.assertIn((6, 6), mask)
+        self.assertIn((26, 32), mask)
+        self.assertIn((38, 34), mask)
+        self.assertNotIn((38, 30), mask)
+
+
+class CrtCardTest(unittest.TestCase):
+    def test_svg_is_self_contained(self):
+        svg = crt_card()
+        self.assertIn('role="img"', svg)
+        self.assertIn('<use href="#portrait"', svg)
+        self.assertIn('<use href="#infotext"', svg)
+        self.assertNotIn("http://", svg.replace("http://www.w3.org/2000/svg", ""))
+        self.assertNotIn("https://", svg)
+
+    def test_text_lines_fit_inside_card(self):
+        widest = max(len(line) for line in LINES)
+        self.assertLess(TEXT_X + widest * FONT_SIZE * 0.6, W - 16)
+
+    def test_prompt_and_cursor_present(self):
+        svg = crt_card()
+        self.assertIn("ryanlin@pc:~$", svg)
+        self.assertIn('class="blink"', svg)
+
+
+if __name__ == "__main__":
+    unittest.main()
