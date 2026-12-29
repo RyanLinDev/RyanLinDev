@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=20261229c"><img src="./assets/hero-light.svg?v=20261229c" alt="RyanLin, Embedded Engineer building motor control and firmware" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=20261229d"><img src="./assets/hero-light.svg?v=20261229d" alt="RyanLin, Embedded Engineer building motor control and firmware" width="100%"></picture>
 
 ## Hi, I'm RyanLin 👋
 

@@ -22,7 +22,7 @@ LINES = [
     "Name: RyanLin",
     "Work: PTC",
     "OS: Windows, Linux",
-    "Editor: VS Code",
+    "Editor: VS Code, Neovim",
     "Focus: FOC, MCU, Linux",
     "Languages: C, Python,",
     "           TypeScript, MATLAB",
