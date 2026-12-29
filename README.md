@@ -1,1 +1,1 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=20261229e"><img src="./assets/hero-light.svg?v=20261229e" alt="RyanLin, Embedded Engineer building motor control and firmware" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg?v=20261229f"><img src="./assets/hero-light.svg?v=20261229f" alt="RyanLin, Embedded Engineer building motor control and firmware" width="100%"></picture>
