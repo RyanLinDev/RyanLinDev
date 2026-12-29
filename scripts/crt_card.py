@@ -32,6 +32,12 @@ LINES = [
 
 PALETTE = ["#d9d84e", "#7bd88a", "#e9ef7c", "#d6e0c7", "#e8eea2", "#59d6c9", "#e59ac0", "#a3c957"]
 PROMPT = "ryanlin@pc:~$"
+ABOUT = [
+    "嵌入式工程师，专注电机控制固件。",
+    "BLDC/FOC · STM32/ESP32 · RTOS",
+    "从原理图、PCB 到驱动和工具链，",
+    "喜欢把硬件和软件连起来。",
+]
 
 
 LOGO_ROWS = [
@@ -115,6 +121,10 @@ def _text():
     x0, y0, w, h, gap = 545, 246, 28, 40, 3
     for i, color in enumerate(PALETTE):
         out.append(f'<rect x="{x0 + i * (w + gap)}" y="{y0}" width="{w}" height="{h}" rx="2" fill="{color}"/>')
+    about_y = 340
+    out.append(f'<text x="{TEXT_X}" y="{about_y}" class="t"><tspan fill="{CURSOR}">$</tspan> cat about.txt</text>')
+    for i, line in enumerate(ABOUT, 1):
+        out.append(f'<text x="{TEXT_X}" y="{about_y + i * 22}" class="t">{escape(line)}</text>')
     return "".join(out)
 
 

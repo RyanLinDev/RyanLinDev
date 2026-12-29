@@ -37,6 +37,11 @@ class CrtCardTest(unittest.TestCase):
         self.assertIn("ryanlin@pc:~$", svg)
         self.assertIn('class="blink"', svg)
 
+    def test_about_block_is_inside_the_card(self):
+        svg = crt_card()
+        self.assertIn("cat about.txt", svg)
+        self.assertIn("嵌入式工程师", svg)
+
 
 if __name__ == "__main__":
     unittest.main()
