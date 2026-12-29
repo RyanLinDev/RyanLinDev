@@ -1,0 +1,51 @@
+{
+  "contributions": 46,
+  "commits": 35,
+  "pull_requests": 1,
+  "issues": 0,
+  "issues_total": 0,
+  "repositories": 10,
+  "stars": 8,
+  "followers": 0,
+  "contributed_to": 0,
+  "languages": [
+    [
+      "C",
+      98.1
+    ],
+    [
+      "JavaScript",
+      0.6
+    ],
+    [
+      "TypeScript",
+      0.6
+    ],
+    [
+      "Other",
+      0.7
+    ]
+  ],
+  "top_repos": [
+    [
+      "ESP32-LCD-CAN-IAP",
+      5
+    ],
+    [
+      "TinyRTOS",
+      2
+    ],
+    [
+      "epoll-chat-server",
+      1
+    ],
+    [
+      "agent-skills",
+      0
+    ],
+    [
+      "cjson-toolkit",
+      0
+    ]
+  ]
+}
