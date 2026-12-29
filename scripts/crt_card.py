@@ -1,4 +1,4 @@
-"""CRT-terminal profile card: scanline portrait (Codex prompt mark) + neofetch info."""
+"""CRT-terminal profile card: scanline portrait (OpenAI logo) + neofetch info."""
 from html import escape
 
 W, H = 880, 596
@@ -23,7 +23,7 @@ LINES = [
     "Work: PTC",
     "OS: Windows",
     "Editor: VS Code",
-    "Focus: BLDC / FOC",
+    "Focus: FOC, MCU, Linux",
     "Languages: C, Python,",
     "           TypeScript, MATLAB",
     "Skills: Embedded, Motor Control,",
@@ -34,22 +34,57 @@ PALETTE = ["#d9d84e", "#7bd88a", "#e9ef7c", "#d6e0c7", "#e8eea2", "#59d6c9", "#e
 PROMPT = "ryanlin@pc:~$"
 
 
-def codex_mask():
-    """Cells forming the Codex `>_` prompt mark on the 43x40 scanline grid."""
-    mask = set()
-    for r in range(6, 35):
-        x = 7 + ((r - 6) if r <= 20 else (34 - r)) * (17 / 14)
-        for c in range(GRID_W):
-            if abs(c - x) <= 1.9:
-                mask.add((c, r))
-    for r in range(31, 35):
-        for c in range(26, 39):
-            mask.add((c, r))
-    return mask
+LOGO_ROWS = [
+    "...........................................",
+    "...........................................",
+    "...........................................",
+    "................######.....................",
+    "..............##########...................",
+    ".............###.....#########.............",
+    "............###.......##########...........",
+    "...........###.......####.....###..........",
+    "...........##......####.........##.........",
+    "...........##....####............##........",
+    ".........###....###.......##.....##........",
+    ".......#####....##......#####.....##.......",
+    "......###.##....#.....####.####...##.......",
+    "......##..##....#...####.....####.##.......",
+    ".....##...##....#..#####......######.......",
+    ".....##...##....#####.####......####.......",
+    ".....##...##....###.....####......###......",
+    "....##....##....#........####......##......",
+    "....###...##....#........######.....##.....",
+    ".....##...###...#........##..###....##.....",
+    ".....##....####.#........##...###...##.....",
+    ".....###....#####........##....##...##.....",
+    "......##......####.......##....##...##.....",
+    ".......###......####...####....##...##.....",
+    ".......####.......#########....##...##.....",
+    ".......######......####..##....##..###.....",
+    ".......##..####...####...##....##.###......",
+    ".......##....#######.....##....#####.......",
+    ".......##.....####.......##....####........",
+    "........##.............####...###..........",
+    "........###..........####.....##...........",
+    ".........###.......####.......##...........",
+    "..........####...#####.......##............",
+    "...........#########........###............",
+    "..............###.#####..#####.............",
+    "....................########...............",
+    "......................####.................",
+    "...........................................",
+    "...........................................",
+    "...........................................",
+]
+
+
+def logo_mask():
+    """Cells forming the OpenAI logo on the 43x40 scanline grid."""
+    return {(c, r) for r, row in enumerate(LOGO_ROWS) for c, ch in enumerate(row) if ch == "#"}
 
 
 def _bars():
-    mask = codex_mask()
+    mask = logo_mask()
     shadow = {(c + 1, r + 1) for c, r in mask} - mask
     colors = {"m": CREAM, "s": SHADOW, "b": GREEN}
     out = []
@@ -95,7 +130,7 @@ def crt_card():
         ".tube{animation:flicker 7s linear infinite}"
     )
     prompt_y = H - 24
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="RyanLin's profile card in the style of a green CRT terminal, with a Codex prompt portrait and a neofetch-style info block">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="RyanLin's profile card in the style of a green CRT terminal, with an OpenAI logo portrait and a neofetch-style info block">
 <style>{css}</style>
 <defs>
 <radialGradient id="vig" cx="50%" cy="50%" r="72%"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>

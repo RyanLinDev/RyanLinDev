@@ -1,22 +1,22 @@
 import unittest
 
-from crt_card import (FONT_SIZE, GRID_H, GRID_W, LINES, TEXT_X, W, codex_mask,
-                      crt_card)
+from crt_card import (FONT_SIZE, GRID_H, GRID_W, LINES, TEXT_X, W, crt_card,
+                      logo_mask)
 
 
-class CodexMaskTest(unittest.TestCase):
+class LogoMaskTest(unittest.TestCase):
     def test_mask_stays_inside_grid(self):
-        mask = codex_mask()
+        mask = logo_mask()
         self.assertTrue(mask)
         self.assertTrue(all(0 <= c < GRID_W and 0 <= r < GRID_H for c, r in mask))
 
-    def test_mask_has_chevron_and_underscore(self):
-        mask = codex_mask()
-        self.assertIn((23, 20), mask)
-        self.assertIn((6, 6), mask)
-        self.assertIn((26, 32), mask)
-        self.assertIn((38, 34), mask)
-        self.assertNotIn((38, 30), mask)
+    def test_mask_looks_like_the_openai_logo(self):
+        mask = logo_mask()
+        self.assertEqual(len(mask), 416)
+        self.assertIn((18, 3), mask)
+        self.assertIn((10, 11), mask)
+        self.assertNotIn((21, 19), mask)
+        self.assertNotIn((0, 0), mask)
 
 
 class CrtCardTest(unittest.TestCase):
